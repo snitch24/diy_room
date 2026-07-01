@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "author": "Room OS",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 24, "left": 24, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "tft", "top": -124, "left": 232, "attrs": {} },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc",
+      "top": -112,
+      "left": 40,
+      "attrs": { "initTime": "now" }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "encoder",
+      "top": 160,
+      "left": 248,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "irLearn",
+      "top": 232,
+      "left": 32,
+      "attrs": { "color": "black", "label": "IR RX" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "irTx",
+      "top": -32,
+      "left": -80,
+      "attrs": { "color": "purple", "label": "IR TX" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rIrTx",
+      "top": -24,
+      "left": -8,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:VIN", "tft:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "tft:GND", "black", [ "h0" ] ],
+    [ "esp:D5", "tft:CS", "gray", [ "h0" ] ],
+    [ "esp:D16", "tft:D/C", "orange", [ "h0" ] ],
+    [ "esp:D23", "tft:MOSI", "green", [ "h0" ] ],
+    [ "esp:D18", "tft:SCK", "blue", [ "h0" ] ],
+
+    [ "esp:VIN", "rtc:5V", "red", [ "h0" ] ],
+    [ "esp:GND.1", "rtc:GND", "black", [ "h0" ] ],
+    [ "esp:D21", "rtc:SDA", "green", [ "h0" ] ],
+    [ "esp:D22", "rtc:SCL", "blue", [ "h0" ] ],
+
+    [ "esp:3V3", "encoder:+", "red", [ "h0" ] ],
+    [ "esp:GND.2", "encoder:GND", "black", [ "h0" ] ],
+    [ "esp:D32", "encoder:CLK", "green", [ "h0" ] ],
+    [ "esp:D33", "encoder:DT", "blue", [ "h0" ] ],
+    [ "esp:D25", "encoder:SW", "gray", [ "h0" ] ],
+
+    [ "esp:D27", "irLearn:1.l", "orange", [ "h0" ] ],
+    [ "esp:GND.1", "irLearn:2.r", "black", [ "h0" ] ],
+
+    [ "esp:D26", "rIrTx:1", "purple", [ "h0" ] ],
+    [ "rIrTx:2", "irTx:A", "purple", [ "h0" ] ],
+    [ "irTx:C", "esp:GND.2", "black", [ "h0" ] ]
+  ]
+}
